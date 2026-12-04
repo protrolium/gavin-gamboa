@@ -100,23 +100,38 @@ $home = $pages->get('/'); // homepage directory
 		<?php endif; ?>
 
 	</head>
-	<body id="html-body">
+	<body id="html-body" class="preload">
 
 		<?= $rockfrontend->render("sections/includes/header.latte") ?>
 		<?= $rockfrontend->renderLayout($page) ?>
 		<?= $rockfrontend->render("sections/includes/footer.latte") ?>
 
-		<!-- show our site content after everything is loaded -->
+		<!-- reveal the page once the DOM and web fonts are ready -->
 		<script type="text/javascript">
-			// Ensure content is only shown after all resources are loaded
-			window.addEventListener('load', function () {
-				document.body.classList.remove('preload');
-				// Small delay to ensure all styles are applied
-				setTimeout(function() {
+			// Styles are render-blocking in <head>, so only fonts can still cause a flash here —
+			// no need to wait for window.load (every image). Section fade-ins are held back by
+			// the scrollspy mixin in main.js until window.resolvePageReveal() is called.
+			(function () {
+				var revealed = false;
+				function reveal() {
+					if (revealed) return;
+					revealed = true;
+					document.body.classList.remove('preload');
 					document.documentElement.style.visibility = 'visible';
 					document.documentElement.style.opacity = '1';
-				}, 50);
-			});
+					// start section fades once the 0.2s page fade-in has finished
+					setTimeout(function () {
+						if (window.resolvePageReveal) window.resolvePageReveal();
+					}, 200);
+				}
+				if (document.fonts && document.fonts.ready) {
+					document.fonts.ready.then(reveal);
+				} else {
+					window.addEventListener('load', reveal);
+				}
+				// never leave the page hidden if fonts hang
+				setTimeout(reveal, 1500);
+			})();
 		</script>
 		
 		<!-- load FormBuilder scripts -->

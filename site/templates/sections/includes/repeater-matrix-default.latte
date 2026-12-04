@@ -15,7 +15,7 @@
     {if $item->type == "blockquote"}
         <blockquote class="{$item->item_spacing_top->value} {$item->item_spacing_bottom->value}">
             <p>{$item->body|noescape}</p>
-            {if $item??->author}
+            {if $item?->author}
                 <footer class="uk-text-large">{$item->author}</footer>
             {/if}
         </blockquote>

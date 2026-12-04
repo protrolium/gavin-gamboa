@@ -6,11 +6,11 @@
 
 <div class="shop-gallery" uk-lightbox>
 
-    {* .shop-gallery caps this at 500 CSS px wide — served at 2x (1000px) for retina,
-       same reasoning as the shop.latte grid thumbnails. *}
+    {* .shop-gallery caps this at 500 CSS px wide on default pages, but fills the ~700 CSS px
+       column on shop items — served at 1400px so it stays sharp on retina in both. *}
     <div class="uk-margin-small-bottom">
         <a href="{$galleryFirst->url}" data-caption="{$galleryFirst->description}">
-            <img src="{$galleryFirst->width(1000)->url}" alt="{$galleryFirst->description}" uk-img>
+            <img src="{$galleryFirst->width(1400)->url}" alt="{$galleryFirst->description}" uk-img>
         </a>
     </div>
 

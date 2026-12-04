@@ -478,6 +478,12 @@ a.noHover:hover {
     max-width: 500px;
 }
 
+// On shop items the gallery fills its column, so the image runs right up to the
+// purchase panel instead of leaving dead space beside it.
+.store-item-gallery-col .shop-gallery {
+    max-width: none;
+}
+
 .shop-gallery-thumbs {
     display: flex;
     flex-wrap: wrap;

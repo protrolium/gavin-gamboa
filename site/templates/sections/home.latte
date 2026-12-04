@@ -1,4 +1,4 @@
-<section class="uk-padding-remove-top" uk-scrollspy="cls:uk-animation-fade; target: > div; delay: 500; repeat: false;">
+<section class="uk-padding-remove-top" uk-scrollspy="cls:uk-animation-fade; target: > .home-background; delay: 500; repeat: false;">
     
     {var $focus = $page->featured_image->first->focus()}
     <div 
@@ -8,7 +8,7 @@
             --focus-x: {round($focus['left'])}%; --focus-y: {round($focus['top'])}%; 
             background-size: auto 100%;"
         uk-height-viewport="expand: false"
-        uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 700; repeat: false;">
+        uk-scrollspy="target: > div; cls: uk-animation-fade; delay: 1000; repeat: false;">
         
         <div class="uk-padding uk-overlay uk-visible@m">
             <h3 style="color: #e3f5fc;">{$page->repeater_matrix[1]->body|noescape}</h3>

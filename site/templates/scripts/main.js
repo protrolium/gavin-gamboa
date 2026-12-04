@@ -1,3 +1,20 @@
+// Hold uk-scrollspy fade-ins until _main.php reveals the page. Otherwise they start as soon as
+// UIkit boots, while <html> is still hidden, and are half-finished by the time anything shows.
+// Scrollspy chains each element's delay onto data.promise — seeding it with this promise makes
+// the whole stagger begin at reveal time instead.
+(function () {
+  var resolve;
+  window.pageRevealed = new Promise(function (r) { resolve = r; });
+  window.resolvePageReveal = function () { resolve(); };
+  UIkit.mixin({
+    update: {
+      read: function (data) {
+        if (!data.promise) data.promise = window.pageRevealed;
+      },
+    },
+  }, 'scrollspy');
+})();
+
 // theme switcher
 const html = document.querySelector('html');
 let darkMode = localStorage.getItem('dark-mode');

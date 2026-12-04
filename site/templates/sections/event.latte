@@ -10,7 +10,7 @@
 
                     {foreach $events as $event}
                         {var $ts = (int) $event->getUnformatted('event_datetime')}
-                        {var $eventImage = $event->hasField('featured_image') ? $event??->featured_image??->first : null}
+                        {var $eventImage = $event->hasField('featured_image') ? $event?->featured_image?->first : null}
 
                         <li>
                             <a class="uk-accordion-title" href>
@@ -72,7 +72,7 @@
 
                     {foreach $events as $event}
                         {var $ts = (int) $event->getUnformatted('event_datetime')}
-                        {var $eventImage = $event->hasField('featured_image') ? $event??->featured_image??->first : null}
+                        {var $eventImage = $event->hasField('featured_image') ? $event?->featured_image?->first : null}
 
                         <li>
                             <a class="uk-accordion-title" href>
