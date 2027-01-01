@@ -16,8 +16,8 @@
                             <a class="uk-accordion-title" href>
                                 <div class="uk-grid uk-flex-middle uk-grid-collapse" uk-grid>
                                     <div class="uk-width-auto uk-text-center uk-padding-small uk-padding-remove-left uk-padding-remove-top">
-                                        <div class="uk-text-large uk-text-bold">{wiredate('j', $ts)}</div>
-                                        <div class="uk-text-small uk-text-uppercase">{wiredate('M', $ts)}</div>
+                                        <div class="uk-text-large uk-text-bold">{wireDate('j', $ts)}</div>
+                                        <div class="uk-text-small uk-text-uppercase">{wireDate('M', $ts)}</div>
                                     </div>
 
                                     <div>
@@ -38,9 +38,9 @@
                                     <p>
                                         <span class="uk-margin-small-right uk-text-bold">{$event->organization|noescape}</span>
                                         •
-                                        <span class="uk-margin-small-left">{wiredate('g:i A', $ts)}</span>
+                                        <span class="uk-margin-small-left">{wireDate('g:i A', $ts)}</span>
                                         •
-                                        <span class="uk-margin-small-left">{wiredate('Y F j', $ts)}
+                                        <span class="uk-margin-small-left">{wireDate('Y F j', $ts)}
                                     </p>
                                 {/if}
                                 {if $event->program}
@@ -78,8 +78,8 @@
                             <a class="uk-accordion-title" href>
                                 <div class="uk-grid uk-flex-middle" uk-grid>
                                     <div class="uk-text-center" style="width:30px;height:60px;">
-                                        <div class="uk-text-large uk-text-bold">{wiredate('j', $ts)}</div>
-                                        <div class="uk-text-small uk-text-uppercase">{wiredate('M', $ts)}</div>
+                                        <div class="uk-text-large uk-text-bold">{wireDate('j', $ts)}</div>
+                                        <div class="uk-text-small uk-text-uppercase">{wireDate('M', $ts)}</div>
                                     </div>
 
                                     <div class="uk-transition-toggle">
@@ -102,9 +102,9 @@
                                             <p>
                                                 <span class="uk-margin-small-right uk-text-bold">{$event->organization|noescape}</span>
                                                 •
-                                                <span class="uk-margin-small-left uk-margin-small-right">{wiredate('g:i A', $ts)}</span>
+                                                <span class="uk-margin-small-left uk-margin-small-right">{wireDate('g:i A', $ts)}</span>
                                                 •
-                                                <span class="uk-margin-small-left">{wiredate('Y F j', $ts)}
+                                                <span class="uk-margin-small-left">{wireDate('Y F j', $ts)}
                                             </p>
                                         {/if}
                                         {if $event->program}
